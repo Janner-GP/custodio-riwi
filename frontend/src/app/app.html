@@ -16,10 +16,10 @@
         </div>
       }
       <div class="min-w-0 pb-7 max-sm:pb-6">
-        <p class="mb-1 text-xs font-semibold tracking-wider text-sun uppercase">Barranquilla · Cultura Caribe</p>
+        <p class="mb-1 text-xs font-semibold tracking-wider text-sun uppercase">Barranquilla · Cultura y regiones</p>
         <h1 class="font-display text-[34px] leading-[1.05] font-bold tracking-tight max-sm:text-[28px]">Custodio</h1>
         <p class="max-w-[40ch] text-[14.5px] leading-snug text-white/70">
-          Tu guía costeño pa' hablar de cultura, folclor y sabor de la Costa.
+          Un compañero para explorar cultura, historias y lugares. Tú decides cómo habla.
         </p>
       </div>
 
@@ -28,7 +28,7 @@
           <button
             type="button"
             class="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-white backdrop-blur transition-colors hover:bg-white/20"
-            (click)="voice.detener(); mode.cambiar()"
+            (click)="salirModo()"
           >
             {{ mode.modo() === 'voz' ? '🎙️ Modo voz' : '⌨️ Modo texto' }} · cambiar
           </button>
@@ -47,24 +47,9 @@
       </div>
     </header>
 
-    @switch (mode.modo()) {
-      @case ('texto') {
-        <main class="mt-6 grid grid-cols-[1.3fr_1fr] items-start gap-5 max-[860px]:grid-cols-1">
-          <app-chat />
-          <app-personalidad />
-        </main>
-      }
-      @case ('voz') {
-        <main class="mx-auto mt-6 max-w-[520px]">
-          <app-chat />
-        </main>
-      }
-      @default {
-        <div class="mt-6">
-          <app-mode-select />
-        </div>
-      }
-    }
+    <main class="mt-6">
+      <router-outlet />
+    </main>
   </div>
 
   <footer class="mt-auto bg-sea-deep py-8 text-center">

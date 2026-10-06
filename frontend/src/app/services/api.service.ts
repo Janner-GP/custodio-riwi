@@ -34,4 +34,5 @@ export class ApiService {
   tts(texto: string): Observable<Blob> {
     return this.http.post(`${this.base}/tts`, { texto }, { responseType: 'blob' });
   }
+
 }

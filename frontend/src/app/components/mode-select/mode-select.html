@@ -9,7 +9,7 @@
     <button
       type="button"
       class="group flex flex-col items-center gap-3 rounded-2xl border border-border-soft bg-paper p-6 transition-colors hover:border-sea hover:bg-white"
-      (click)="mode.elegir('texto')"
+      routerLink="/texto"
     >
       <span class="flex h-12 w-12 items-center justify-center rounded-full bg-sea-deep/10 text-sea-deep transition-colors group-hover:bg-sea-deep group-hover:text-white">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -26,7 +26,7 @@
       type="button"
       class="group flex flex-col items-center gap-3 rounded-2xl border border-border-soft bg-paper p-6 transition-colors hover:border-coral hover:bg-white disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-border-soft disabled:hover:bg-paper"
       [disabled]="!voice.micSupported()"
-      (click)="mode.elegir('voz')"
+      routerLink="/voz"
     >
       <span class="flex h-12 w-12 items-center justify-center rounded-full bg-coral/10 text-coral transition-colors group-hover:bg-coral group-hover:text-white">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
